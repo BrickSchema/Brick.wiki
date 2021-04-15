@@ -1,4 +1,64 @@
-## 2021-04-06 / 2021-04-15
+## 2021-04-15
+
+### Chiller Plants and Heat Pumps
+
+- Agenda:
+    - heat pump implementation discussion
+    - systems / loops
+- reversing valve commands:
+    - does 1 mean 'heating' and 0 mean 'cooling'? or some other configuration
+    - some role for an 'entity property' that says normally 'heat' vs normally
+      'cool'; normally 'left' vs 'right'?
+    - need some sort of enumeration that defines what the values of the
+      reversing valve mean
+    - another approach: an `Reversible X to Y` heat pump will source heat from
+      `X` to heat `Y`. If the valve is reversed, then heat flows in the other
+      direction
+    - need to be able to express what the "reversed" direction *means*
+- for the class structure:
+    - maybe over-specialized?
+    - have a Reversible Heat Pump and NonReversible Heat Pump class
+    - these could be parents of the `X to Y` heat pumps; an entity is a member
+      of two classes
+    - Alternative: reversible vs non-reversible could be entity properties
+- complications:
+    - water to water heat pump:
+        - pulling energy otu of space, running chiller at a higher pressure
+        - can use the hot water coming out of the chiller as a hot water source
+    - "four pipe systems":
+        - air to air systems but it can suck and distribute heat in different
+          directions
+        - can reject heat into any of the loops at one point in time
+        - if you have heating and cooling demands in the building at the same
+          time, this can be much more efficient
+    - *this needs the ability to express loops*
+    - condenser water loop:
+        - can contain either hot water or cold water depending on the
+          seasonality
+        - could be pulling heat out or putting heat in
+        - harder to express the idea of a "hot water" loop or a "chilled water"
+          loop because what is in the loop will change over time depending on
+          the configuration + season
+- people think of an equipment as "pushing" heat or "pushing" cool into the
+  loop:
+    - *or* it is reversible; reversible is part of that enumeration
+    - if the heat flow is reversible, then you need to query some other point
+      to tell you what state it is in
+    - could represent this as a "heating/cooling" mode:
+        - either a static property *or* a Point
+- can refer to two sides as "outdoor coil" and "indoor coil":
+    - function of the two coils changes when the valve switches
+    - however these terms don't generalize to water to water and water to air
+- questions:
+    - who is feeding that coil?
+    - which equipment should I dispatch to get the hot or cold water to that
+      coil in the most efficient  or cost-effective manner?
+- Articles for background:
+    - https://www.nxtbook.com/nxtbooks/ashrae/ashraejournal_JPPKRR/index.php#/p/24
+    - https://louisville.edu/housing/info/policies/procedures/hvac
+
+
+## 2021-04-06
 
 ### Chiller Plants and Heat Pumps
 
