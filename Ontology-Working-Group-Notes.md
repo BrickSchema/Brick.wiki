@@ -1,3 +1,51 @@
+## 2021-04-20
+
+Collections:
+- develop and document an algorithm for placing equipment into systems and
+  loops and other collections based on their properties, definitions and usage;
+  a sort of "pre-processor" for a Brick model
+- keep Collections and the subclasses in the Brick ontology ; use
+  `hasPart`/`isPartOf` to indicate membership
+- these kinds of objects might help for commissioning the Brick model -- you
+  can organize equipment into different loops. Maybe have the contents of the
+  loop act as a template for making a Brick model
+
+- gbXML-like use cases:
+    - uses loop constructs
+    - an important use case is to be able to tell when two loops intersect
+    - for example, a hot water coil can exist in an air loop and a water loop
+
+- Heat Pumps:
+    - adopting a thermodynamic approach to modeling the behavior of different
+      equipment
+    - this is in contrast to a product-based approach
+    - a few cases feel a little awkward:
+        - my gigantic chiller is also a 'heat pump', even though those two
+          terms are colloquially refer to different kinds of thigns
+        - what about the AC unit attached to houses?
+    - other properties that we want to model:
+        - make/model
+        - weight / tonnage?
+    - specifically, we may have equipment that meet the characteristics of one
+      subclass, but are not nominally identified as that kind of thing:
+        - e.g. a water to water heat pump that *is* considered a chiller vs one
+          that isn't
+        - the thermodynamic process isn't sufficient to differentiate!
+        - other properties must be considered:
+            - e.g. cooling tower installed, feeds an AHU ("chiller")
+            - e.g. packaged, standalone unit ("heat pump", "AC unit")
+    - to a certain extent *everything* here is an "edge case":
+        - all sorts of configurations
+    - how to handle partial information?
+        - what if we know it is a chiller, but we don't know what the load-side
+          resource is or what it is connected to?
+
+Related research:
+- provenance of non-answers for relational databases: "why did my query return
+  no results?"
+- https://dl.acm.org/doi/10.14778/1453856.1453936
+
+
 ## 2021-04-15
 
 ### Chiller Plants and Heat Pumps
