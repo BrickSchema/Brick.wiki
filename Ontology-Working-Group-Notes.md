@@ -1,3 +1,21 @@
+## 2021-04-29
+
+- Good uses for "collections":
+    - maybe some generic thing that allows the user to define? use `hasPart`
+    - Mario: One set of use cases to consider are those that require arbitrary
+      collections to be instantiated (i.e., some that don't have a physical
+      analogous mapping, such as fluid loops or equipment in a system).  For
+      example, one may think of arbitrary collections derived from analysis of
+      time series data; or arbitrary collections derived from point mapping
+      processes; or arbitrary collections from analysis of the ontology graph
+      itself.
+- heat pumps:
+    - "commercial chiller" as a subclass of heat pump
+    - this can get broken down into centrifugal chiller, screw chiller, etc
+    - other kinds to include:
+        - absorption/adsorption chillers
+        - mini-split systems
+
 ## 2021-04-20
 
 Collections:
