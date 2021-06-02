@@ -1,3 +1,17 @@
+## 2021-06-01
+
+- improvements on `brickschema` package:
+    - improved `reasonable` correctness
+    - added `simplify` flag to `expand()` (https://brickschema.readthedocs.io/)
+- BACnet ontology:
+    - Bacowl is an older effort
+    - Joel Bender working on a newer scraping mechanism + SHACL-based representation
+    - BMS modeling is something to explore for 1.3.0, but not a super high priority
+- Brick model creation:
+    - ask for client's help in building the Brick model
+    - how to provide a good interface for them?
+    - https://github.com/NREL/tasty is one approach (right now not very mature)
+
 ## 2021-04-20
 
 - have the ontology documentation exist offline, or some kind of other turtle
