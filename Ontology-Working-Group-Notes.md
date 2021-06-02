@@ -1,3 +1,26 @@
+## 2021-06-01
+
+
+- PRs for feedback:
+    - https://github.com/Brickschema/Brick/pulls/273
+        - geocoordinates: just use schema.org's geocoord (https://schema.org/GeoCoordinates)
+        - capacity: support both, and accept that they might be wrong
+        - efficiency: follow @david-waterworth's suggestions
+- related to geocoordinates:
+    - so we can encode a lat/lon point for an entity, but what about other kinds of locations?
+    - what about referring to bounding boxes on a floor plan PDF?
+    - need to light up an asset in some visualization
+    - bounds of a room on a document, UBID (https://ubid.pnnl.gov/)
+    - need bounding box for an entity for each viz tool
+    - should gather use cases from the community (GABE todo):
+        - these are all fairly similar: coordinates + coordinate system
+- heat pumps:
+    - still a disaster; even more variety in how the term is used
+    - anything with a compressor is an AC unit?
+    - add a "reverse cycle" tag?
+    - "mode context":
+        - a generic way of capturing statements that are true when a mode is active
+
 ## 2021-04-29
 
 - Good uses for "collections":
