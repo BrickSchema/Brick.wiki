@@ -1,3 +1,46 @@
+## 2021-07-13
+
+- Jason's summary notes:
+  https://docs.google.com/document/d/1zqziYcSg7U-Ibz83BRgsLzmgj98UUjGYPM6OUDWRGhA/edit#heading=h.poeupb2sm2mk
+- need to be careful not to "boil the ocean"
+- what are the intended use cases?:
+    - some listed in the document
+    - one key question is whether we expect users to do geo queries on the
+      Brick model directly, or whether they will use the Brick model to
+      retrieve the geometry and load into another tool
+    - the first option (geo queries directly on the Brick model) seems
+      unrealistic; depends on the SPARQL store having support for GeoSPARQL or
+      other format
+    - second option is probably the way to go: encode geometry in a common form
+      so that it can be manipulated using external tools
+- two main modes of use:
+    - GIS use cases: you actually care about the coordinate accuracy
+    - "floor plan coordinates": defined in linear distance; can be converted to
+      global coordinates w/ a reference point
+- Considering the use cases:
+    - attach a coordinate to a thing
+        - this is probably WKT or GeoJSON in WGS84 in SRID 4326
+        - we can represent a latitutde / longitude location of a thing
+    - we will also get location data from sources that don't have GIS coords:
+        - BIM has good location, but it isn't GIS
+        - Autodesk Forge 3D BIM viewer
+        - support the JOIN: click in the BIM -> what Brick object is this?
+        - analogous to the DOM + onClick/mouseOver handlers in the browser
+- standardizing the approach:
+    - option 1: each Brick entity has GCS coordinates; how you get there is
+      your problem
+    - option 2: each Brick entity has relative coordinates with a GCS anchor
+      point:
+        - would need a standard for representing relative coordinates
+        - do we also need a "reference frame" specifying the rotation off of
+          the x/y frame?
+    - do we allow both? it is up to you if you want one or both, and if you
+      have both it is up to you to keep them consistent
+- other references:
+    - how does Google SketchUp do this?
+    - Apple Indoor Map format?
+
+
 ## 2021-06-01
 
 
