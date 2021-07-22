@@ -1,3 +1,48 @@
+## 2021-07-22
+
+= Location Discussion again =
+
+- "symbolic" locations are already in Brick:
+    - coarse-grained --- do we need more?
+- not intended to support geospatial queries directly over the Brick model:
+    - pull information out, query elsewhere
+    - *not a given*; if we use GeoSPARQL representation, then we have the
+      *option* of querying directly over RDF. This is a nice feature, but would
+      also support pulling the geospatial data out and putting in a separate
+      store
+- 3 questions:
+    - support queries in the database, or not?
+    - global or relative? or both?
+    - what coordinate system?
+    - what serialization format?
+- one participant:
+    - global coordinates for the whole building
+    - used for showing where buildings are on a map
+    - two levels:
+        - w/n the building, use floor plans
+        - probably a relative coordinate system
+- another participant:
+    - use global coordinates everywhere
+    - just have one kind of system
+- another participant:
+    - building coordinate tied to a street address
+    - use BIM's local coordinate system
+    - deal with different engineering disciplines; important for them to agree
+    - look at IFC for coordinate systems -
+      https://www.buildingsmart.org/wp-content/uploads/2020/02/User-Guide-for-Geo-referencing-in-IFC-v2.0.pdf
+      ?
+    - https://thinkmoult.com/ifc-coordinate-reference-systems-and-revit.html ?
+- for the location of a building:
+    - UBID from PNNL?
+    - https://ubid.pnnl.gov
+- look at use cases from solar studies:
+    - when are buildings in the sun, when are they shaded?
+    - office towers all around the building
+    - is this in our purview?
+    - daylighting use cases
+        - https://www.radiance-online.org/ 
+
+
 ## 2021-07-13
 
 - Jason's summary notes:
