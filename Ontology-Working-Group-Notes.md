@@ -1,3 +1,131 @@
+## 2021-09-02
+
+### Heat Pumps!
+
+We produced a prototype and took notes on where to go forward
+
+```turtle
+@prefix : <urn:heat_pump_impl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# TODO:
+# - use at BIND in the SPARQL queries to figure out what state you are in
+# - maybe start working on standard enumerations for open/close, heat/cool, etc
+# - explore dynamic RDF graphs
+# - incorporate terms from https://github.com/BrickSchema/Brick/issues/250
+
+# equipment to capture
+# - cassette (terminal unit subclass) or convector:
+#   - cassette and convector are sibling classes, subclass of terminal unit
+# - heat pump (the block that is outside):
+#   - hasPart compressor
+# - minisplit (whole system): hasPart heat pump, cassette
+# - fan
+
+######## Example #############
+
+:my-mode a brick:Mode_Command ;
+    brick:timeseries [
+        brick:hasTimeseriesId "abc123" ;
+    ] ;
+. # heat cool mode
+
+:my-minisplit a brick:MiniSplit ;
+    brick:hasPoint :my-mode ;
+    brick:hasPart :my-heatpump, :my-cassette1, :my-convector1 .
+
+:my-compressor a brick:Compressor .
+
+:my-heatpump a brick:ReversibleHeatPump ;
+    brick:hasPart :my-compressor .
+# what do we need to know for heat pump:
+# - heat source, heat sink
+# - current mode (heat/cool/fan/off)
+
+:my-tempsensor1 a brick:Air_Temperature_Sensor .
+:my-tempsp1 a brick:Air_Temperature_Setpoint .
+:my-cassette1 a brick:Cassette, brick:Terminal_Unit ;
+    brick:hasPoint :my-tempsensor1, :my-tempsp1 ;
+    brick:hasPart :my-fan1, :my-valve1 ;
+    brick:hasLocation :my-room1 ;
+    brick:feeds :my-room1 .
+
+:my-fanspeed1 a brick:Speed_Setpoint .
+:my-fan1 a brick:Supply_Fan ;
+    brick:hasPoint :my-fanspeed1 ;
+.
+
+:my-valve-position1 a brick:Valve_Command ;
+    brick:timeseries [
+        brick:hasTimeseriesId "91239812392" ;
+    ]
+.
+
+:my-valve1 a brick:Valve ;
+    brick:hasPoint :my-valve-position1 ;
+    brick:hasConfiguration [
+        brick:mode "heating" ;
+        a brick:Heating_Valve ;
+        brick:dependsOn :my-mode ;
+    ] ;
+    brick:hasConfiguration [
+        brick:mode "cooling" ;
+        a brick:Cooling_Valve ;
+        brick:dependsOn :my-mode ;
+    ] ;
+.
+
+# what do we need to know?:
+# - location
+# - current mode
+# - temperature sensor + setpoint
+
+:my-convector1 a brick:Convector, brick:Terminal_Unit ;
+    brick:hasLocation :my-room2 ;
+    brick:feeds :my-room2 .
+
+:my-room1 a brick:Room .
+:my-room2 a brick:Room .
+```
+
+```python
+import brickschema
+g = brickschema.Graph(load_brick_nightly=True)
+g.load_file("2021-09-02.ttl")
+
+# get the timeseries data for the heat/cool mode
+q = """SELECT ?mode ?id WHERE {
+    ?unit a brick:Terminal_Unit .
+    ?unit brick:feeds :my-room1 .
+    ?hp brick:hasPart ?unit .
+    ?hp a brick:MiniSplit .
+    ?hp brick:hasPoint ?mode .
+    ?mode a brick:Mode_Command ;
+          brick:timeseries/brick:hasTimeseriesId ?id 
+}"""
+for row in g.query(q):
+    print(row)
+
+# assuming we're in heating mode, here's how to get the valve position
+# for the unit that heats room 1
+q = """SELECT ?id ?valve ?unit WHERE {
+    ?unit a brick:Terminal_Unit .
+    ?unit brick:feeds :my-room1 .
+    ?unit brick:hasPart ?valve .
+    ?valve brick:hasPoint ?point .
+    ?point a brick:Valve_Command ;
+        brick:timeseries/brick:hasTimeseriesId ?id .
+    ?valve brick:hasConfiguration/rdf:type brick:Heating_Valve
+}"""
+
+for row in g.query(q):
+    print(row)
+```
+
 ## 2021-07-22
 
 = Location Discussion again =
