@@ -73,7 +73,7 @@ g.load_brick()
 
 # could also overload g.validate() to handle some of this? This would def.
 # handle deprecations
-``
+```
 
 - maybe switch to `rdflib.Dataset` as the backing store? -- would require a
   major revision of pybrickschema
